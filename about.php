@@ -30,7 +30,7 @@ try {
             </div>
             <div class="about-images">
                 <div class="about-img-main">
-                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600" alt="Histoire IQAN Academy">
+                    <img src="<?= SITE_URL ?>/assets/images/histoire-ecole-africaine.jpg" alt="Enfants africains sur le chemin de l'école">
                 </div>
             </div>
         </div>
@@ -93,28 +93,28 @@ try {
         </div>
         <div class="facilities-grid">
             <div class="facility-card">
-                <img src="https://images.unsplash.com/photo-1580582932707-658ea7262640?w=500" alt="Salles de classe">
+                <img src="<?= SITE_URL ?>/assets/images/classe-maternelle.jpg" alt="Enfants africains dans une salle de classe maternelle">
                 <div class="facility-info">
                     <h4>Salles de classe lumineuses</h4>
                     <p>Espaces colorés et équipés de matériel pédagogique moderne</p>
                 </div>
             </div>
             <div class="facility-card">
-                <img src="https://images.unsplash.com/photo-1564429238069-3a5223a1e5f9?w=500" alt="Cour de récréation">
+                <img src="<?= SITE_URL ?>/assets/images/recreation-enfants-africains.jpg" alt="Enfants africains jouant dans la cour de récréation">
                 <div class="facility-info">
                     <h4>Cour de récréation</h4>
                     <p>Espace extérieur sécurisé avec jeux adaptés à chaque âge</p>
                 </div>
             </div>
             <div class="facility-card">
-                <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=500" alt="Bibliothèque">
+                <img src="<?= SITE_URL ?>/assets/images/bibliotheque-enfants.jpg" alt="Écolières africaines avec leurs livres">
                 <div class="facility-info">
                     <h4>Bibliothèque</h4>
                     <p>Coin lecture avec des centaines de livres en français et wolof</p>
                 </div>
             </div>
             <div class="facility-card">
-                <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500" alt="Salle de motricité">
+                <img src="<?= SITE_URL ?>/assets/images/motricite-enfants.jpg" alt="Enfants africains pendant une activité de motricité">
                 <div class="facility-info">
                     <h4>Salle de motricité</h4>
                     <p>Espace dédié aux activités physiques et sensorielles</p>

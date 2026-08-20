@@ -93,31 +93,31 @@ INSERT INTO news (title, slug, excerpt, content, image, category) VALUES
 ('Rentrée scolaire 2025-2026', 'rentree-scolaire-2025-2026',
  'La rentrée scolaire de IQAN Academy aura lieu le 1er septembre 2025.',
  'Chers parents, nous sommes ravis de vous accueillir pour la nouvelle année scolaire 2025-2026. Les inscriptions sont ouvertes et nous avons hâte de recevoir vos enfants dans notre établissement.',
- 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800', 'annonce'),
+ 'assets/images/histoire-ecole-africaine.jpg', 'annonce'),
 
 ('Fête de fin d''année', 'fete-fin-annee',
  'Une célébration mémorable avec nos petits champions !',
  'Notre fête de fin d''année a été un moment magique rempli de joie, de danse et de sourires. Les enfants ont présenté de magnifiques spectacles devant leurs parents.',
- 'https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=800', 'evenement'),
+ 'assets/images/recreation-enfants-africains.jpg', 'evenement'),
 
 ('Atelier de peinture créative', 'atelier-peinture-creative',
  'Nos petits artistes ont laissé libre cours à leur imagination.',
  'Chaque semaine, nos enfants participent à des ateliers créatifs. Cette semaine, c''était la peinture ! Découvrez leurs œuvres dans notre galerie.',
- 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=800', 'actualite');
+ 'assets/images/activite-maternelle-africaine.jpg', 'actualite');
 
 INSERT INTO gallery (title, description, image, category, sort_order) VALUES
-('Cours de musique', 'Les enfants découvrent les instruments africains', 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=600', 'activites', 1),
-('Salle de classe', 'Un espace lumineux et coloré pour apprendre', 'https://images.unsplash.com/photo-1580582932707-658ea7262640?w=600', 'classes', 2),
-('Cour de récréation', 'Un espace sécurisé pour jouer en plein air', 'https://images.unsplash.com/photo-1564429238069-3a5223a1e5f9?w=600', 'installations', 3),
-('Atelier cuisine', 'Apprendre en cuisinant des plats sénégalais', 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=600', 'activites', 4),
-('Journée portes ouvertes', 'Parents et futurs élèves découvrent notre école', 'https://images.unsplash.com/photo-1529390079861-591de354faf5?w=600', 'evenements', 5),
-('Bibliothèque', 'Coin lecture avec livres en français et wolof', 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600', 'installations', 6);
+('Cours de musique', 'Les enfants découvrent les instruments africains', 'assets/images/musique-africaine.jpg', 'activites', 1),
+('Salle de classe', 'Un espace lumineux et coloré pour apprendre', 'assets/images/classe-maternelle.jpg', 'classes', 2),
+('Cour de récréation', 'Un espace sécurisé pour jouer en plein air', 'assets/images/recreation-enfants-africains.jpg', 'installations', 3),
+('Atelier cuisine', 'Apprendre en cuisinant des plats sénégalais', 'assets/images/atelier-cuisine-senegalaise.jpg', 'activites', 4),
+('Journée portes ouvertes', 'Parents et futurs élèves découvrent notre école', 'assets/images/hero-enfants-africains.jpg', 'evenements', 5),
+('Bibliothèque', 'Coin lecture avec livres en français et wolof', 'assets/images/bibliotheque-enfants.jpg', 'installations', 6);
 
 INSERT INTO team (name, role, bio, photo, sort_order) VALUES
-('Mme Aminata Diop', 'Directrice', 'Plus de 15 ans d''expérience en pédagogie maternelle, diplômée de l''ENS Dakar.', 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300', 1),
-('Mme Fatou Sall', 'Enseignante Petite Section', 'Spécialisée en éveil artistique et développement moteur.', 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300', 2),
-('M. Ibrahima Ndiaye', 'Enseignant Moyenne Section', 'Passionné de sciences naturelles et de jardinage avec les enfants.', 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300', 3),
-('Mme Mariama Ba', 'Enseignante Grande Section', 'Préparation à l''entrée en primaire et lecture-écriture.', 'https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=300', 4);
+('Mme Aminata Diop', 'Directrice', 'Plus de 15 ans d''expérience en pédagogie maternelle, diplômée de l''ENS Dakar.', 'assets/images/equipe-aminata-diop.jpg', 1),
+('Mme Fatou Sall', 'Enseignante Petite Section', 'Spécialisée en éveil artistique et développement moteur.', 'assets/images/equipe-fatou-sall.jpg', 2),
+('M. Ibrahima Ndiaye', 'Enseignant Moyenne Section', 'Passionné de sciences naturelles et de jardinage avec les enfants.', 'assets/images/equipe-ibrahima-ndiaye.jpg', 3),
+('Mme Mariama Ba', 'Enseignante Grande Section', 'Préparation à l''entrée en primaire et lecture-écriture.', 'assets/images/equipe-mariama-ba.jpg', 4);
 
 INSERT INTO testimonials (parent_name, content, rating) VALUES
 ('Mme Diallo', 'IQAN Academy a transformé notre fille. Elle adore aller à l''école chaque matin ! L''équipe est attentionnée et professionnelle.', 5),

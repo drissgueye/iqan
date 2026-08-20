@@ -17,7 +17,7 @@ try {
 <!-- Hero Section -->
 <section class="hero">
     <div class="hero-bg">
-        <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=1920" alt="Enfants heureux à IQAN Academy">
+        <img src="<?= SITE_URL ?>/assets/images/hero-enfants-africains.jpg" alt="Enfants africains heureux à IQAN Academy">
         <div class="hero-overlay"></div>
     </div>
     <div class="container hero-content">
@@ -66,10 +66,10 @@ try {
         <div class="about-grid">
             <div class="about-images">
                 <div class="about-img-main">
-                    <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=600" alt="Activités à IQAN Academy">
+                    <img src="<?= SITE_URL ?>/assets/images/activite-maternelle-africaine.jpg" alt="Élèves africains pendant une activité en classe">
                 </div>
                 <div class="about-img-secondary">
-                    <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=400" alt="Atelier créatif">
+                    <img src="<?= SITE_URL ?>/assets/images/apprentissage-coranique.jpg" alt="Élèves africaines pendant un atelier de lecture coranique">
                 </div>
                 <div class="about-experience">
                     <span class="exp-number">15+</span>
