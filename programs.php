@@ -16,7 +16,7 @@ require_once 'includes/header.php';
     <div class="container">
         <div class="program-detail">
             <div class="program-detail-image">
-                <img src="https://images.unsplash.com/photo-1515488042361-ee00e17ddd11?w=600" alt="Crèche IQAN Academy">
+                <img src="<?= SITE_URL ?>/assets/images/creche-bebe-africain.jpg" alt="Bébé africain accueilli à la crèche IQAN Academy">
                 <div class="program-detail-badge creche">0 - 2 ans</div>
             </div>
             <div class="program-detail-content">
@@ -47,7 +47,7 @@ require_once 'includes/header.php';
     <div class="container">
         <div class="program-detail reverse">
             <div class="program-detail-image">
-                <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=600" alt="Petite Section">
+                <img src="<?= SITE_URL ?>/assets/images/petite-section.jpg" alt="Enfants africains de petite section">
                 <div class="program-detail-badge petite">3 - 4 ans</div>
             </div>
             <div class="program-detail-content">
@@ -78,7 +78,7 @@ require_once 'includes/header.php';
     <div class="container">
         <div class="program-detail">
             <div class="program-detail-image">
-                <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=600" alt="Moyenne Section">
+                <img src="<?= SITE_URL ?>/assets/images/moyenne-section-coran.jpg" alt="Élèves africaines en initiation à la lecture coranique">
                 <div class="program-detail-badge moyenne">4 - 5 ans</div>
             </div>
             <div class="program-detail-content">
@@ -97,7 +97,7 @@ require_once 'includes/header.php';
                         <span class="activity-tag"><i class="fas fa-book-reader"></i> Initiation lecture</span>
                         <span class="activity-tag"><i class="fas fa-theater-masks"></i> Théâtre</span>
                         <span class="activity-tag"><i class="fas fa-futbol"></i> Sports</span>
-                        <span class="activity-tag"><i class="fas fa-laptop"></i> Initiation numérique</span>
+                        <span class="activity-tag"><i class="fas fa-mosque"></i> Initiation coranique</span>
                     </div>
                 </div>
             </div>
@@ -109,7 +109,7 @@ require_once 'includes/header.php';
     <div class="container">
         <div class="program-detail reverse">
             <div class="program-detail-image">
-                <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600" alt="Grande Section">
+                <img src="<?= SITE_URL ?>/assets/images/grande-section.jpg" alt="Élève africain de grande section en activité d'écriture">
                 <div class="program-detail-badge grande">5 - 6 ans</div>
             </div>
             <div class="program-detail-content">
