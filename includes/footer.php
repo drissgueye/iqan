@@ -55,5 +55,144 @@
     </footer>
 
     <script src="<?= SITE_URL ?>/assets/js/main.js"></script>
+    <script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.hero-dot');
+
+    const nextButton = document.querySelector('.hero-next');
+    const prevButton = document.querySelector('.hero-prev');
+
+    if (slides.length === 0) {
+        return;
+    }
+
+    let currentSlide = 0;
+    let timer = null;
+
+
+    function showSlide(index) {
+
+        // Revenir au premier slide
+        if (index >= slides.length) {
+            index = 0;
+        }
+
+        // Aller au dernier slide
+        if (index < 0) {
+            index = slides.length - 1;
+        }
+
+
+        // Désactiver toutes les slides
+        slides.forEach(function (slide) {
+            slide.classList.remove('active');
+        });
+
+
+        // Désactiver tous les points
+        dots.forEach(function (dot) {
+            dot.classList.remove('active');
+        });
+
+
+        // Activer la slide actuelle
+        slides[index].classList.add('active');
+
+
+        // Activer le point correspondant
+        if (dots[index]) {
+            dots[index].classList.add('active');
+        }
+
+
+        currentSlide = index;
+
+
+        // Redémarrer le timer
+        startTimer();
+    }
+
+
+    function nextSlide() {
+
+        showSlide(currentSlide + 1);
+
+    }
+
+
+    function previousSlide() {
+
+        showSlide(currentSlide - 1);
+
+    }
+
+
+    function startTimer() {
+
+        clearTimeout(timer);
+
+
+        const duration =
+            parseInt(
+                slides[currentSlide].getAttribute('data-duration')
+            ) || 5000;
+
+
+        timer = setTimeout(function () {
+
+            nextSlide();
+
+        }, duration);
+
+    }
+
+
+    // Bouton suivant
+
+    if (nextButton) {
+
+        nextButton.addEventListener('click', function () {
+
+            nextSlide();
+
+        });
+
+    }
+
+
+    // Bouton précédent
+
+    if (prevButton) {
+
+        prevButton.addEventListener('click', function () {
+
+            previousSlide();
+
+        });
+
+    }
+
+
+    // Points
+
+    dots.forEach(function (dot, index) {
+
+        dot.addEventListener('click', function () {
+
+            showSlide(index);
+
+        });
+
+    });
+
+
+    // Afficher le premier slide
+
+    showSlide(0);
+
+});
+</script>
 </body>
 </html>

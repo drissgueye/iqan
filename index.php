@@ -1,63 +1,263 @@
 <?php
+
 $pageTitle = 'Accueil';
+
 require_once 'includes/header.php';
 
 try {
+
     $db = getDB();
-    $news = $db->query("SELECT * FROM news WHERE published = 1 ORDER BY created_at DESC LIMIT 3")->fetchAll();
-    $testimonials = $db->query("SELECT * FROM testimonials WHERE published = 1 ORDER BY created_at DESC LIMIT 3")->fetchAll();
-    $gallery = $db->query("SELECT * FROM gallery ORDER BY sort_order ASC LIMIT 6")->fetchAll();
+
+    // Slides du Hero
+    $sliders = $db->query("
+        SELECT *
+        FROM sliders
+        WHERE published = 1
+        ORDER BY sort_order ASC, id ASC
+    ")->fetchAll();
+
+    // Actualités
+    $news = $db->query("
+        SELECT *
+        FROM news
+        WHERE published = 1
+        ORDER BY created_at DESC
+        LIMIT 3
+    ")->fetchAll();
+
+    // Témoignages
+    $testimonials = $db->query("
+        SELECT *
+        FROM testimonials
+        WHERE published = 1
+        ORDER BY created_at DESC
+        LIMIT 3
+    ")->fetchAll();
+
+    // Galerie
+    $gallery = $db->query("
+        SELECT *
+        FROM gallery
+        ORDER BY sort_order ASC
+        LIMIT 6
+    ")->fetchAll();
+
 } catch (PDOException $e) {
+
+    $sliders = [];
     $news = [];
     $testimonials = [];
     $gallery = [];
+
 }
 ?>
 
 <!-- Hero Section -->
-<section class="hero">
-    <div class="hero-bg">
-        <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=1920" alt="Enfants heureux à IQAN Academy">
-        <div class="hero-overlay"></div>
-    </div>
-    <div class="container hero-content">
-        <div class="hero-badge">
-            <i class="fas fa-star"></i> Maternelle d'excellence au Sénégal
+<!-- Hero Slider -->
+<!-- Hero Slider -->
+<section class="hero hero-slider">
+
+    <?php if (!empty($sliders)): ?>
+
+        <div class="hero-slides">
+
+            <?php foreach ($sliders as $index => $slide): ?>
+
+                <?php
+                // Chemin de l'image locale
+                $imagePath = SITE_URL . '/' . ltrim($slide['image'], '/');
+                ?>
+
+                <div
+                    class="hero-slide <?= $index === 0 ? 'active' : '' ?>"
+                    data-duration="<?= (int)($slide['duration'] ?? 5000) ?>"
+                    style="background-image: url('<?= htmlspecialchars($imagePath, ENT_QUOTES, 'UTF-8') ?>');"
+                >
+
+                    <!-- Voile avec la couleur primaire -->
+                    <div class="hero-overlay"></div>
+
+                    <!-- Contenu du slide -->
+                    <div class="container hero-content">
+
+                        <div class="hero-badge">
+                            <i class="fas fa-star"></i>
+                            Maternelle d'excellence au Sénégal
+                        </div>
+
+                        <?php if (!empty($slide['title'])): ?>
+                            <h1>
+                                <?= sanitize($slide['title']) ?>
+                            </h1>
+                        <?php endif; ?>
+
+                        <?php if (!empty($slide['subtitle'])): ?>
+                            <p class="hero-subtitle">
+                                <?= sanitize($slide['subtitle']) ?>
+                            </p>
+                        <?php endif; ?>
+
+                        <div class="hero-buttons">
+
+                            <?php if (!empty($slide['button_text'])): ?>
+                                <a
+                                    href="<?= sanitize($slide['button_link'] ?? '#') ?>"
+                                    class="btn btn-primary"
+                                >
+                                    <i class="fas fa-arrow-right"></i>
+                                    <?= sanitize($slide['button_text']) ?>
+                                </a>
+                            <?php endif; ?>
+
+                            <a
+                                href="<?= SITE_URL ?>/about.php"
+                                class="btn btn-outline"
+                            >
+                                <i class="fas fa-play-circle"></i>
+                                Découvrir notre école
+                            </a>
+
+                        </div>
+
+                        <!-- Statistiques -->
+                        <div class="hero-stats">
+
+                            <div class="stat">
+                                <span class="stat-number">150+</span>
+                                <span class="stat-label">
+                                    Enfants accueillis
+                                </span>
+                            </div>
+
+                            <div class="stat">
+                                <span class="stat-number">15+</span>
+                                <span class="stat-label">
+                                    Années d'expérience
+                                </span>
+                            </div>
+
+                            <div class="stat">
+                                <span class="stat-number">12</span>
+                                <span class="stat-label">
+                                    Enseignants qualifiés
+                                </span>
+                            </div>
+
+                            <div class="stat">
+                                <span class="stat-number">4</span>
+                                <span class="stat-label">
+                                    Niveaux d'âge
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Formes décoratives -->
+                    <div class="hero-shapes">
+                        <div class="shape shape-1"></div>
+                        <div class="shape shape-2"></div>
+                        <div class="shape shape-3"></div>
+                    </div>
+
+                </div>
+
+            <?php endforeach; ?>
+
         </div>
-        <h1>Bienvenue à <span class="highlight">IQAN Academy</span></h1>
-        <p class="hero-subtitle">Un jardin d'enfants où chaque petit champion grandit, apprend et s'épanouit dans la joie et la bienveillance.</p>
-        <div class="hero-buttons">
-            <a href="<?= SITE_URL ?>/admissions.php" class="btn btn-primary">
-                <i class="fas fa-pencil-alt"></i> Inscrire mon enfant
-            </a>
-            <a href="<?= SITE_URL ?>/about.php" class="btn btn-outline">
-                <i class="fas fa-play-circle"></i> Découvrir notre école
-            </a>
+
+        <?php if (count($sliders) > 1): ?>
+
+            <!-- Bouton précédent -->
+            <button
+                class="hero-prev"
+                type="button"
+                aria-label="Slide précédente"
+            >
+                <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <!-- Bouton suivant -->
+            <button
+                class="hero-next"
+                type="button"
+                aria-label="Slide suivante"
+            >
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <!-- Indicateurs -->
+            <div class="hero-dots">
+
+                <?php foreach ($sliders as $index => $slide): ?>
+
+                    <button
+                        type="button"
+                        class="hero-dot <?= $index === 0 ? 'active' : '' ?>"
+                        data-slide="<?= $index ?>"
+                        aria-label="Aller au slide <?= $index + 1 ?>"
+                    ></button>
+
+                <?php endforeach; ?>
+
+            </div>
+
+        <?php endif; ?>
+
+    <?php else: ?>
+
+        <!-- Aucun slider -->
+        <div
+            class="hero-slide active"
+            style="background-image: url('<?= SITE_URL ?>/assets/images/hero-default.jpg');"
+        >
+
+            <div class="hero-overlay"></div>
+
+            <div class="container hero-content">
+
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i>
+                    Maternelle d'excellence au Sénégal
+                </div>
+
+                <h1>
+                    Bienvenue à
+                    <span class="highlight">IQAN Academy</span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    Un jardin d'enfants où chaque petit champion
+                    grandit, apprend et s'épanouit dans la joie et la bienveillance.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a
+                        href="<?= SITE_URL ?>/admissions.php"
+                        class="btn btn-primary"
+                    >
+                        <i class="fas fa-pencil-alt"></i>
+                        Inscrire mon enfant
+                    </a>
+
+                    <a
+                        href="<?= SITE_URL ?>/about.php"
+                        class="btn btn-outline"
+                    >
+                        <i class="fas fa-play-circle"></i>
+                        Découvrir notre école
+                    </a>
+
+                </div>
+
+            </div>
+
         </div>
-        <div class="hero-stats">
-            <div class="stat">
-                <span class="stat-number">150+</span>
-                <span class="stat-label">Enfants accueillis</span>
-            </div>
-            <div class="stat">
-                <span class="stat-number">15+</span>
-                <span class="stat-label">Années d'expérience</span>
-            </div>
-            <div class="stat">
-                <span class="stat-number">12</span>
-                <span class="stat-label">Enseignants qualifiés</span>
-            </div>
-            <div class="stat">
-                <span class="stat-number">4</span>
-                <span class="stat-label">Niveaux d'âge</span>
-            </div>
-        </div>
-    </div>
-    <div class="hero-shapes">
-        <div class="shape shape-1"></div>
-        <div class="shape shape-2"></div>
-        <div class="shape shape-3"></div>
-    </div>
+
+    <?php endif; ?>
+
 </section>
 
 <!-- About Preview -->

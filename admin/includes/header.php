@@ -36,6 +36,16 @@ requireLogin();
                 <a href="admissions.php" class="<?= basename($_SERVER['PHP_SELF']) === 'admissions.php' ? 'active' : '' ?>">
                     <i class="fas fa-user-plus"></i> Inscriptions
                 </a>
+                
+                <a href="<?= SITE_URL ?>/admin/sliders.php">
+                    <i class="fas fa-images"></i>
+                    <span>Slider</span>
+                </a>
+                <a href="<?= SITE_URL ?>/admin/logo.php">
+                <i class="fas fa-image"></i>
+                Logo du site
+                </a>
+
             </nav>
             <div class="sidebar-footer">
                 <a href="<?= SITE_URL ?>" target="_blank"><i class="fas fa-external-link-alt"></i> Voir le site</a>

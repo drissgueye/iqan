@@ -1341,3 +1341,240 @@ ul { list-style: none; }
     .gallery-grid, .gallery-full { grid-template-columns: 1fr; }
     .contact-form, .admission-form { padding: 24px; }
 }
+/* ============================================
+   HERO SLIDER
+   ============================================ */
+
+   .hero-slider {
+    position: relative;
+    min-height: 700px;
+    overflow: hidden;
+}
+
+/* Conteneur des slides */
+.hero-slides {
+    position: relative;
+    width: 100%;
+    height: 700px;
+}
+
+/* Chaque slide */
+.hero-slide {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.8s ease,
+        visibility 0.8s ease;
+
+    z-index: 1;
+}
+
+/* Slide active */
+.hero-slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+}
+
+/* ============================================
+   VOILE COULEUR PRIMAIRE
+   ============================================ */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    /*
+     * Utilise automatiquement la couleur
+     * primaire du site.
+     *
+     * Si ton CSS utilise déjà --primary-color,
+     * cette valeur sera automatiquement utilisée.
+     */
+    background: var(--primary-color, #2c7a4b);
+
+    /*
+     * Opacité du voile.
+     * 0.30 = assez léger
+     * 0.40 = plus marqué
+     */
+    opacity: 0.35;
+
+    z-index: 1;
+}
+
+/* Petit dégradé supplémentaire pour améliorer
+   la lisibilité du texte */
+.hero-slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.35) 0%,
+        rgba(0, 0, 0, 0.05) 70%,
+        rgba(0, 0, 0, 0.15) 100%
+    );
+
+    z-index: 1;
+}
+
+/* ============================================
+   CONTENU
+   ============================================ */
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+/* ============================================
+   BOUTONS
+   ============================================ */
+
+.hero-prev,
+.hero-next {
+    position: absolute;
+
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 50px;
+    height: 50px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.25);
+
+    color: #fff;
+
+    cursor: pointer;
+
+    z-index: 10;
+
+    transition: all 0.3s ease;
+
+    backdrop-filter: blur(5px);
+}
+
+.hero-prev:hover,
+.hero-next:hover {
+    background: var(--primary-color, #2c7a4b);
+
+    transform: translateY(-50%) scale(1.1);
+}
+
+.hero-prev {
+    left: 30px;
+}
+
+.hero-next {
+    right: 30px;
+}
+
+/* ============================================
+   DOTS
+   ============================================ */
+
+.hero-dots {
+    position: absolute;
+
+    bottom: 30px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    gap: 10px;
+
+    z-index: 10;
+}
+
+.hero-dot {
+    width: 12px;
+    height: 12px;
+
+    border: 2px solid #fff;
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    padding: 0;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.hero-dot:hover {
+    transform: scale(1.2);
+}
+
+.hero-dot.active {
+    width: 30px;
+
+    border-radius: 10px;
+
+    background: #fff;
+}
+
+/* ============================================
+   MOBILE
+   ============================================ */
+
+@media (max-width: 768px) {
+
+    .hero-slider {
+        min-height: 650px;
+    }
+
+    .hero-slides {
+        height: 650px;
+    }
+
+    .hero-prev,
+    .hero-next {
+        width: 40px;
+        height: 40px;
+    }
+
+    .hero-prev {
+        left: 15px;
+    }
+
+    .hero-next {
+        right: 15px;
+    }
+
+    .hero-content {
+        padding-left: 60px;
+        padding-right: 60px;
+    }
+
+    .hero-dots {
+        bottom: 20px;
+    }
+}
